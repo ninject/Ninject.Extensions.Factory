@@ -1,4 +1,4 @@
-// -------------------------------------------------------------------------------------------------
+﻿// -------------------------------------------------------------------------------------------------
 // <copyright file="StandardInstanceProvider.cs" company="Ninject Project Contributors">
 //   Copyright (c) 2009-2017 Ninject Project Contributors. All rights reserved.
 //
@@ -109,7 +109,13 @@ namespace Ninject.Extensions.Factory
         /// Null if unnamed instances shall be requested.</returns>
         protected virtual string GetName(MethodInfo methodInfo, object[] arguments)
         {
-            return methodInfo.Name.StartsWith("Get") ? methodInfo.Name.Substring(3) : null;
+            if (!methodInfo.Name.StartsWith("Get"))
+            {
+                return null;
+            }
+
+            var name = methodInfo.Name.Substring(3);
+            return name.Length == 0 ? null : name;
         }
 
         /// <summary>
